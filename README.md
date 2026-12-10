@@ -14,12 +14,6 @@ Proyecto final individual de Programacion Web - Full Stack. Aplicacion de tienda
 Se que dice el enunciado original que son grupos de cuatro integrantes. Pero esta version documenta el trabajo individual que hice, lo demás ya lo dejamos claro anteriormente usted y yo.
 
 
-## Estilo del codigo
-
-El backend mantiene un estilo parecido al de las practicas anteriores: `require`, `module.exports`, `async/await`, `try/catch`, funciones con nombres claros y variables abreviadas cuando tiene sentido, por ejemplo `listaProd`, `idProd`, `nomProd`, `descProd`, `precProd`, `prodNuevo`, `prodAct`, `prodElim`, `listaPed` y `totalPed`. Los comentarios son cortos y directos, en primera persona cuando ayuda a explicar lo que hace cada parte.
-
-Los nombres que forman parte de la API y de MongoDB (por ejemplo `nombre`, `precio`, `cantidad`, `producto`, `usuario` y `estado`) se mantienen tal como estan porque son los campos que intercambian el frontend y el backend.
-
 ## Herramientas
 
 - Node.js y npm.
