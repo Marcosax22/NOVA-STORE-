@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f4f5">
+    <title>NOVA Store | Tecnología para tu día</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#inicio" aria-label="NOVA Store, inicio" data-view="catalogo">
+            <span class="brand-mark">N</span>
+            <span>NOVA<span class="brand-light">STORE</span></span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navegación principal">
+            <button class="nav-link active" data-view="catalogo">Catálogo</button>
+            <button class="nav-link hidden" id="navPedidos" data-view="pedidos">Mis pedidos</button>
+            <button class="nav-link hidden" id="navAdmin" data-view="admin">Administración</button>
+        </nav>
+
+        <div class="header-actions">
+            <span class="welcome-text hidden" id="textoUsuario"></span>
+            <button class="icon-button cart-button" id="btnCarrito" aria-label="Abrir carrito">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+                <span class="cart-count" id="contadorCarrito">0</span>
+            </button>
+            <button class="button button-outline button-small" id="btnLogin">Entrar</button>
+            <button class="button button-dark button-small hidden" id="btnLogout">Salir</button>
+        </div>
+    </header>
+
+    <main id="inicio">
+        <section class="hero" id="heroCatalogo">
+            <div class="hero-copy">
+                <span class="eyebrow"><span class="eyebrow-dot"></span> TECNOLOGÍA PARA TU DÍA</span>
+                <h1>Lo que necesitas.<br><span>Un paso adelante.</span></h1>
+                <p>Descubre accesorios y tecnología pensados para hacer tus días más prácticos.</p>
+                <a href="#catalogo" class="button button-yellow">Explorar productos <span aria-hidden="true">↗</span></a>
+            </div>
+            <div class="hero-art" aria-label="Composición de productos tecnológicos">
+                <div class="hero-orbit orbit-one"></div>
+                <div class="hero-orbit orbit-two"></div>
+                <div class="hero-chip">NOVA / 001</div>
+                <div class="hero-product hero-product-main"><span>TECH<br>FOR<br>EVERYDAY</span><b>N.</b></div>
+                <div class="hero-product hero-product-small"><span>SMART<br>CHOICE</span></div>
+                <div class="hero-dot dot-one"></div><div class="hero-dot dot-two"></div>
+            </div>
+            <div class="hero-foot"><span>SELECCIÓN NOVA</span><span>CALIDAD · DISEÑO · TECNOLOGÍA</span></div>
+        </section>
+
+        <section class="catalog-section view-section" id="vistaCatalogo">
+            <div class="section-heading" id="catalogo">
+                <div>
+                    <span class="eyebrow">NUESTRA SELECCIÓN</span>
+                    <h2>Explora el catálogo<span class="heading-point">.</span></h2>
+                    <p class="muted">Encuentra algo que te haga el día más fácil.</p>
+                </div>
+                <span class="result-count" id="cantidadResultados">0 productos</span>
+            </div>
+
+            <div class="catalog-tools">
+                <label class="search-box">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+                    <input type="search" id="inputBuscar" placeholder="Buscar un producto..." autocomplete="off">
+                </label>
+                <label class="filter-box">
+                    <span>Categoría</span>
+                    <select id="filtroCategoria">
+                        <option value="todas">Todas</option>
+                        <option value="accesorios">Accesorios</option>
+                        <option value="audio">Audio</option>
+                        <option value="computacion">Computación</option>
+                        <option value="tecnologia">Tecnología</option>
+                    </select>
+                </label>
+            </div>
+
+            <div class="product-grid" id="listaProductos">
+                <p class="loading-message">Cargando productos...</p>
+            </div>
+        </section>
+
+        <section class="content-section hidden view-section" id="vistaPedidos">
+            <div class="section-heading">
+                <div><span class="eyebrow">TU ACTIVIDAD</span><h2>Mis pedidos<span class="heading-point">.</span></h2><p class="muted">Consulta tus compras y su estado.</p></div>
+            </div>
+            <div id="listaMisPedidos" class="orders-list"></div>
+        </section>
+
+        <section class="content-section hidden view-section" id="vistaAdmin">
+            <div class="section-heading">
+                <div><span class="eyebrow">PANEL DE CONTROL</span><h2>Administración<span class="heading-point">.</span></h2><p class="muted">Gestiona los productos y revisa los pedidos.</p></div>
+            </div>
+
+            <div class="admin-layout">
+                <section class="admin-card">
+                    <div class="card-heading"><div><span class="eyebrow">CATÁLOGO</span><h3 id="tituloFormProducto">Agregar producto</h3></div><span class="admin-symbol">＋</span></div>
+                    <form id="formProducto" class="form-grid">
+                        <input type="hidden" id="productoId">
+                        <label class="field field-full">Nombre<input id="prodNombre" type="text" maxlength="100" required placeholder="Ej. Mouse inalámbrico"></label>
+                        <label class="field field-full">Descripción<textarea id="prodDescripcion" rows="3" required placeholder="Describe el producto..."></textarea></label>
+                        <label class="field">Precio (RD$)<input id="prodPrecio" type="number" min="0.01" step="0.01" required></label>
+                        <label class="field">Stock<input id="prodStock" type="number" min="0" step="1" required></label>
+                        <label class="field">Categoría<input id="prodCategoria" type="text" required placeholder="Ej. accesorios"></label>
+                        <label class="field">URL de imagen<input id="prodImagen" type="url" required placeholder="https://..."></label>
+                        <div class="field-full form-actions"><button class="button button-yellow" type="submit" id="btnGuardarProducto">Guardar producto</button><button class="button button-outline hidden" type="button" id="btnCancelarEdicion">Cancelar edición</button></div>
+                        <p class="form-message field-full" id="mensajeProducto" aria-live="polite"></p>
+                    </form>
+                </section>
+
+                <section class="admin-card admin-table-card">
+                    <div class="card-heading"><div><span class="eyebrow">INVENTARIO</span><h3>Productos registrados</h3></div><span class="admin-count" id="totalAdminProductos">0</span></div>
+                    <div class="table-wrap"><table><thead><tr><th>Producto</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead><tbody id="tablaProductosAdmin"></tbody></table></div>
+                </section>
+            </div>
+
+            <section class="admin-card admin-orders-card">
+                <div class="card-heading"><div><span class="eyebrow">VENTAS</span><h3>Pedidos recibidos</h3></div></div>
+                <div class="table-wrap"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Fecha</th><th>Total</th><th>Estado</th></tr></thead><tbody id="tablaPedidosAdmin"></tbody></table></div>
+            </section>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a class="brand footer-brand" href="#inicio" data-view="catalogo"><span class="brand-mark">N</span><span>NOVA<span class="brand-light">STORE</span></span></a>
+        <p>Tecnología que acompaña tu día.</p>
+        <span class="footer-copy">© 2026 NOVA Store · Proyecto académico</span>
+    </footer>
+
+    <div class="overlay hidden" id="overlay"></div>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras" aria-hidden="true">
+        <div class="drawer-heading"><div><span class="eyebrow">TU SELECCIÓN</span><h2>Mi carrito<span class="heading-point">.</span></h2></div><button class="close-button" id="cerrarCarrito" aria-label="Cerrar carrito">×</button></div>
+        <div class="cart-items" id="itemsCarrito"></div>
+        <div class="cart-bottom"><div class="cart-total"><span>Total</span><strong id="totalCarrito">RD$ 0.00</strong></div><button class="button button-dark button-full" id="btnRealizarPedido">Realizar pedido <span>→</span></button><p class="cart-note" id="mensajeCarrito">Los precios se confirman al realizar el pedido.</p></div>
+    </aside>
+
+    <div class="modal hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="tituloAuth">
+        <button class="close-button modal-close" id="cerrarAuth" aria-label="Cerrar">×</button>
+        <span class="eyebrow">BIENVENIDO A NOVA</span>
+        <h2 id="tituloAuth">Qué bueno tenerte aquí<span class="heading-point">.</span></h2>
+        <div class="auth-tabs"><button class="auth-tab active" data-auth="login">Iniciar sesión</button><button class="auth-tab" data-auth="registro">Crear cuenta</button></div>
+        <form id="formLogin" class="auth-form">
+            <label class="field">Correo electrónico<input id="loginEmail" type="email" required autocomplete="email" placeholder="correo@ejemplo.com"></label>
+            <label class="field">Contraseña<input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Tu contraseña"></label>
+            <button class="button button-yellow button-full" type="submit">Entrar a mi cuenta</button>
+        </form>
+        <form id="formRegistro" class="auth-form hidden">
+            <label class="field">Nombre completo<input id="registroNombre" type="text" required maxlength="80" autocomplete="name"></label>
+            <label class="field">Correo electrónico<input id="registroEmail" type="email" required autocomplete="email"></label>
+            <label class="field">Contraseña<input id="registroPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres"></label>
+            <button class="button button-yellow button-full" type="submit">Crear mi cuenta</button>
+        </form>
+        <p class="form-message" id="mensajeAuth" aria-live="polite"></p>
+    </div>
+
+    <div class="modal modal-product hidden" id="detalleModal" role="dialog" aria-modal="true" aria-labelledby="detalleNombre">
+        <button class="close-button modal-close" id="cerrarDetalle" aria-label="Cerrar">×</button>
+        <div id="contenidoDetalle"></div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
